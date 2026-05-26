@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINDEI Inicial - Dashboard Neurodesarrollo</title>
+  <style>
+    :root{
+      --primary:#00055A;
+      --primary2:#07118f;
+      --blue:#2563eb;
+      --blue2:#60a5fa;
+      --red:#d71920;
+      --redDark:#9f1239;
+      --yellow:#f59e0b;
+      --green:#16a34a;
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+      --border:#d8e0ee;
+      --shadow:0 18px 45px rgba(15,23,42,.10);
+      --softBlue:#eef4ff;
+      --softRed:#fff1f2;
+      --softYellow:#fffbeb;
+      --softGreen:#ecfdf5;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(circle at top left,#e8efff 0,#f3f6fb 42%,#fff 100%);color:var(--text);line-height:1.5}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--primary),#0b1ab5 58%,var(--red));color:#fff;padding:34px 18px 54px;text-align:center}
+    .hero::before{content:"";position:absolute;inset:-80px auto auto -80px;width:240px;height:240px;background:rgba(255,255,255,.12);border-radius:50%}
+    .hero::after{content:"";position:absolute;right:-70px;bottom:-95px;width:260px;height:260px;background:rgba(255,255,255,.10);border-radius:50%}
+    .heroContent{position:relative;z-index:1;max-width:1050px;margin:auto}
+    .brand{display:inline-flex;gap:10px;align-items:center;justify-content:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-weight:800;margin-bottom:14px;backdrop-filter:blur(8px)}
+    .logoDot{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:18px 0 0 var(--red),36px 0 0 #fff}
+    h1{margin:0 0 10px;font-size:34px;letter-spacing:-.7px}
+    .hero p{margin:0 auto;max-width:930px;font-size:15.5px;opacity:.95}
+    main{max-width:1180px;margin:-32px auto 0;padding:0 16px 44px;position:relative;z-index:2}
+    .topStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+    .stat{background:rgba(255,255,255,.92);border:1px solid rgba(216,224,238,.9);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;min-height:94px;backdrop-filter:blur(8px)}
+    .statIcon{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:23px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--blue))}
+    .stat:nth-child(2) .statIcon{background:linear-gradient(135deg,var(--red),#fb7185)}
+    .stat:nth-child(3) .statIcon{background:linear-gradient(135deg,var(--blue),#38bdf8)}
+    .stat:nth-child(4) .statIcon{background:linear-gradient(135deg,#111827,#64748b)}
+    .stat small{display:block;color:var(--muted);font-weight:700}.stat strong{font-size:20px;color:var(--primary)}
+    .alert{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:18px;padding:16px;margin-bottom:18px;box-shadow:0 10px 25px rgba(124,45,18,.06)}
+    .card{background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(15,23,42,.07);margin-bottom:16px}
+    .cardHeader{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+    .card h2{margin:0;color:var(--primary);font-size:22px;letter-spacing:-.2px}.card h3{margin:18px 0 8px;font-size:17px;color:#111827}
+    .sectionTag{font-size:12px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--red));padding:6px 10px;border-radius:999px;font-weight:800;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    label{font-weight:800;display:block;margin-bottom:7px;color:#27364d}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:13px;font-size:15px;background:#fbfdff;outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12);background:white}textarea{min-height:88px;resize:vertical}.field{margin-bottom:14px}
+    .question{border-top:1px solid #edf1f7;padding:15px 0}.question:first-of-type{border-top:none}.question p{margin:0 0 10px;font-weight:800;color:#202b3d}
+    .options{display:flex;gap:9px;flex-wrap:wrap}.option{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:9px 12px;font-weight:600;cursor:pointer;background:#fff;color:#344054;transition:.18s}.option:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.07);border-color:#b9c6d9}.option input{width:auto;accent-color:var(--primary)}
+    .hint,.small{font-size:13px;color:var(--muted)}
+    .bluebox{background:linear-gradient(180deg,#f8fbff,#eef4ff);border-color:#c8d9ff}
+    button{background:linear-gradient(135deg,var(--primary),var(--blue));color:#fff;border:none;border-radius:14px;padding:13px 18px;font-size:15.5px;font-weight:900;cursor:pointer;margin:6px 6px 6px 0;box-shadow:0 10px 22px rgba(0,5,90,.20);transition:.2s}button:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(0,5,90,.24)}.secondary{background:linear-gradient(135deg,#344054,#111827)}.success{background:linear-gradient(135deg,#15803d,#22c55e)}.dangerBtn{background:linear-gradient(135deg,var(--redDark),var(--red))}
+    .result{border-radius:24px;padding:20px;margin-top:16px;display:none;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);color:var(--text)}
+    .result.low{background:linear-gradient(180deg,#fff,#ecfdf5);border-color:#bbf7d0}.result.medium{background:linear-gradient(180deg,#fff,#fffbeb);border-color:#fde68a}.result.high{background:linear-gradient(180deg,#fff,#fff1f2);border-color:#fecaca}
+    .badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--border);font-weight:900;margin:4px 6px 8px 0;color:var(--primary)}
+    .dashboardGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin:16px 0}.panel{background:#fff;border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 10px 24px rgba(15,23,42,.06)}
+    .kpiGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.kpi{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff,#f8fbff);border:1px solid var(--border);border-radius:18px;padding:15px}.kpi::after{content:"";position:absolute;right:-24px;bottom:-24px;width:80px;height:80px;border-radius:50%;background:rgba(0,5,90,.07)}.kpi.red::after{background:rgba(215,25,32,.09)}.kpi span{display:block;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}.kpi strong{font-size:29px;color:var(--primary)}.kpi.red strong{color:var(--red)}
+    .bars{display:grid;gap:12px;margin:12px 0}.barRow{display:grid;grid-template-columns:188px 1fr 58px;gap:10px;align-items:center}.barRow span:first-child{font-size:13.5px}.barOuter{height:20px;background:#edf2f7;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(15,23,42,.08)}.barInner{height:20px;border-radius:999px;background:linear-gradient(90deg,var(--blue2),var(--primary));width:0%;position:relative}.barInner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg)}.barInner.warn{background:linear-gradient(90deg,#fbbf24,#d97706)}.barInner.danger{background:linear-gradient(90deg,#fb7185,var(--red))}
+    .donutWrap{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) 0deg,#e5e7eb 0deg);position:relative}.donut.red{background:conic-gradient(var(--red) 0deg,#e5e7eb 0deg)}.donut::before{content:"";position:absolute;width:108px;height:108px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #eef2f7}.donutText{position:relative;text-align:center}.donutText strong{display:block;font-size:25px;color:var(--primary)}.donut.red .donutText strong{color:var(--red)}.donutText small{font-weight:800;color:var(--muted)}
+    canvas{width:100%;max-width:620px;background:linear-gradient(180deg,#fff,#f8fbff);border:1px solid var(--border);border-radius:20px;padding:10px;margin:0 auto;display:block}.recommendations li{margin-bottom:8px}.profileCard{background:#fff;border:1px solid var(--border);border-left:6px solid var(--primary);border-radius:16px;padding:13px;margin:10px 0}.profileCard.red{border-left-color:var(--red)}.profileCard strong{color:var(--primary)}.profileCard.red strong{color:var(--red)}
+    .footer-note{color:var(--muted);font-size:13px;text-align:center;margin-top:20px}.printTitle{display:none}
+    @media(max-width:980px){.topStats,.dashboardGrid,.grid,.grid3,.kpiGrid{grid-template-columns:1fr}.barRow{grid-template-columns:1fr}.barRow span:last-child{text-align:left}h1{font-size:26px}main{margin:-24px auto 0}}
+    @media print{button,.alert,.topStats{display:none}.card,.panel,.result{box-shadow:none}.printTitle{display:block}.result{display:block!important}body{background:#fff}.hero{padding:16px;color:#000;background:#fff;border-bottom:2px solid #00055A}.brand{color:#000;border-color:#ddd}.dashboardGrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="heroContent">
+    <div class="brand"><span class=""></span>SINDEI - IPA AMAUTA</div>
+    <h1>Dashboard Orientador de Neurodesarrollo</h1>
+    <p>Sistema para docentes de educación inicial: observa señales, calcula perfiles de orientación y genera recomendaciones pedagógicas para acompañar mejor a niñas, niños y familias.</p>
+  </div>
+</header>
+<main>
+  <div class="topStats">
+    <div class="stat"><div class="statIcon">🧩</div><div><small>Dimensiones</small><strong>7 áreas</strong></div></div>
+    <div class="stat"><div class="statIcon">📊</div><div><small>Visualización</small><strong>Dashboard</strong></div></div>
+    <div class="stat"><div class="statIcon">👩‍🏫</div><div><small>Uso sugerido</small><strong>Docentes</strong></div></div>
+    <div class="stat"><div class="statIcon">📄</div><div><small>Salida</small><strong>Reporte PDF</strong></div></div>
+  </div>
+
+  <div class="alert"><strong>Uso responsable:</strong> este instrumento no reemplaza una evaluación clínica. El resultado se interpreta como <strong>orientación educativa o sospecha de perfil</strong>, útil para observación, entrevista familiar, apoyos de aula y derivación profesional cuando corresponda.</div>
+
+  <section class="card">
+    <div class="cardHeader"><h2>1. Datos del niño/a y del observador</h2><span class="sectionTag">Registro inicial</span></div>
+    <div class="grid3">
+      <div class="field"><label>Nombre del niño/a</label><input id="childName" placeholder="Ejemplo: Ana" /></div>
+      <div class="field"><label>Edad</label><input id="age" type="number" min="2" max="6" placeholder="3, 4 o 5" /></div>
+      <div class="field"><label>Aula / sección</label><input id="classroom" placeholder="Ejemplo: 4 años B" /></div>
+      <div class="field"><label>Quién responde</label><select id="respondent"><option>Docente</option><option>Auxiliar</option><option>Madre/Padre</option><option>Cuidador/a</option><option>Equipo mixto familia-docente</option></select></div>
+      <div class="field"><label>Contexto observado</label><select id="context"><option>Aula</option><option>Patio</option><option>Casa</option><option>Aula y casa</option><option>Varios contextos</option></select></div>
+      <div class="field"><label>Periodo observado</label><select id="period"><option>Menos de 1 mes</option><option>1 a 3 meses</option><option>3 a 6 meses</option><option>Más de 6 meses</option></select></div>
+    </div>
+    <div class="field"><label>Observaciones breves</label><textarea id="notes" placeholder="Describa ejemplos concretos: cuándo ocurre, con quién, frecuencia, intensidad y qué estrategias ya se intentaron."></textarea></div>
+  </section>
+
+  <section class="card bluebox">
+    <div class="cardHeader"><h2>2. Filtros de contexto antes de interpretar</h2><span class="sectionTag">Contexto</span></div>
+    <p class="hint">Estas condiciones pueden explicar o aumentar conductas parecidas a TEA/TDAH. Si marca varias, se recomienda entrevista familiar y derivación preventiva.</p>
+    <div id="contextQuestions"></div>
+  </section>
+
+  <section class="card"><div class="cardHeader"><h2>3. Comunicación social y relación con otros</h2><span class="sectionTag">TEA social</span></div><div id="socialQuestions"></div></section>
+  <section class="card"><div class="cardHeader"><h2>4. Lenguaje, juego e intereses</h2><span class="sectionTag">Lenguaje</span></div><div id="languageQuestions"></div></section>
+  <section class="card"><div class="cardHeader"><h2>5. Conductas repetitivas, sensorialidad y flexibilidad</h2><span class="sectionTag">Sensorial</span></div><div id="sensoryQuestions"></div></section>
+  <section class="card"><div class="cardHeader"><h2>6. Atención y organización</h2><span class="sectionTag">Atención</span></div><div id="attentionQuestions"></div></section>
+  <section class="card"><div class="cardHeader"><h2>7. Hiperactividad, impulsividad y autorregulación</h2><span class="sectionTag">TDAH</span></div><div id="hyperQuestions"></div></section>
+  <section class="card"><div class="cardHeader"><h2>8. Impacto funcional</h2><span class="sectionTag">Prioridad</span></div><p class="hint">Evalúa si las señales afectan aprendizaje, convivencia, seguridad o autonomía.</p><div id="impactQuestions"></div></section>
+
+  <section class="card">
+    <div class="cardHeader"><h2>9. Generar perfil de orientación</h2><span class="sectionTag">Dashboard final</span></div>
+    <button onclick="calculateResults()">Calcular perfil</button>
+    <button class="success" onclick="window.print()">Imprimir / Guardar PDF</button>
+    <button class="secondary" onclick="copyReport()">Copiar reporte</button>
+    <button class="dangerBtn" onclick="resetForm()">Limpiar</button>
+    <div id="resultBox" class="result"></div>
+  </section>
+  <p class="footer-note">Versión UI/UX dashboard "Johancito Tu Terror". Para aplicación institucional, validar con especialistas y usar consentimiento informado.</p>
+</main>
+<script>
+const scale=["Nunca","A veces","Frecuente","Muy frecuente"];
+const contextItems=["Ha tenido cambios importantes recientes: separación, duelo, mudanza, violencia, abandono o estrés familiar.","Presenta sueño insuficiente, ronquidos intensos, cansancio frecuente o uso excesivo de pantallas.","Existen sospechas de problemas visuales, auditivos, de lenguaje o enfermedad médica no evaluada.","Las conductas aparecen principalmente en un solo ambiente y no en otros contextos.","Tiene dificultades importantes por falta de rutina, límites inconsistentes o cambios frecuentes de cuidador."];
+const socialItems=["Responde poco cuando se le llama por su nombre o requiere mucha insistencia.","Mantiene poco contacto visual durante interacción natural, juego o conversación.","Comparte poco intereses, logros u objetos para mostrar alegría o pedir atención conjunta.","Le cuesta iniciar o sostener juegos simples con otros niños.","No ajusta su conducta social según la situación; parece no comprender normas sociales básicas.","Muestra poca reciprocidad: no responde, no sigue turnos simples o no busca al adulto para compartir."];
+const languageItems=["Presenta lenguaje expresivo menor al esperado para su edad o comunicación poco funcional.","Repite palabras o frases de manera poco contextualizada.","Usa poco gestos comunicativos: señalar, asentir, negar, saludar, pedir ayuda o mostrar.","El juego simbólico o imaginativo es limitado para su edad.","Tiene intereses muy intensos en objetos, temas, letras, números, ruedas, partes o rutinas.","Le cuesta comprender instrucciones simples cuando no van acompañadas de apoyo visual o gestual."];
+const sensoryItems=["Se altera intensamente ante cambios de rutina, transición de actividades o modificaciones del ambiente.","Presenta movimientos repetitivos como aleteo, balanceo, girar objetos, saltos repetidos o mirar objetos de forma fija.","Reacciona de forma inusual a sonidos, texturas, luces, olores, ropa o alimentos.","Busca estímulos intensos: correr, chocar, girar, presionar objetos o tocar todo constantemente.","Se frustra o desregula con facilidad cuando no se hace lo que espera.","Tiene conductas repetitivas que interfieren con juego, aprendizaje o participación en aula."];
+const attentionItems=["Se distrae con facilidad ante estímulos mínimos del aula.","Le cuesta terminar actividades acordes a su edad, incluso con acompañamiento.","Pierde materiales, olvida consignas o necesita repetición constante.","Parece no escuchar cuando se le habla directamente.","Evita o abandona tareas que requieren esfuerzo sostenido.","Tiene dificultad para organizar pasos simples: guardar, esperar, recoger, seguir una secuencia."];
+const hyperItems=["Se levanta constantemente cuando se espera que permanezca sentado por periodos breves.","Corre, trepa o se mueve en exceso en momentos poco adecuados.","Interrumpe, responde antes de tiempo o toma objetos de otros sin esperar turno.","Habla, grita o produce sonidos de forma excesiva para el contexto.","Le cuesta esperar turnos en juegos, filas o actividades guiadas.","Actúa impulsivamente y se expone a accidentes o conflictos frecuentes."];
+const impactItems=["Las señales afectan su aprendizaje o participación en actividades del aula.","Las señales afectan su convivencia con pares o adultos.","Las señales afectan su autonomía: alimentación, higiene, orden, transición o seguimiento de rutinas.","Las señales generan riesgo de seguridad, fugas, caídas, agresiones o autolesiones.","La familia o docente manifiesta preocupación persistente por su desarrollo o conducta."];
+const groups=[{id:"context",title:"Contexto",items:contextItems},{id:"social",title:"Comunicación social",items:socialItems},{id:"language",title:"Lenguaje y juego",items:languageItems},{id:"sensory",title:"Sensorialidad/flexibilidad",items:sensoryItems},{id:"attention",title:"Atención",items:attentionItems},{id:"hyper",title:"Hiperactividad/impulsividad",items:hyperItems},{id:"impact",title:"Impacto funcional",items:impactItems}];
+function renderQuestions(containerId,items,groupName){const container=document.getElementById(containerId);container.innerHTML="";items.forEach((text,index)=>{const id=`${groupName}_${index}`;const div=document.createElement("div");div.className="question";div.innerHTML=`<p>${index+1}. ${text}</p><div class="options">${scale.map((s,v)=>`<label class="option"><input type="radio" name="${id}" value="${v}"> ${s}</label>`).join("")}</div>`;container.appendChild(div);});}
+function getScore(group){let score=0,answered=0;group.items.forEach((_,i)=>{const s=document.querySelector(`input[name="${group.id}_${i}"]:checked`);if(s){score+=Number(s.value);answered++;}});return{score,answered,max:group.items.length*3,pct:Math.round((score/(group.items.length*3))*100)};}
+function levelFromPct(pct){if(pct<30)return{label:"Bajo",cls:"low",emoji:"🟢"};if(pct<60)return{label:"Moderado",cls:"medium",emoji:"🟡"};return{label:"Alto",cls:"high",emoji:"🔴"};}
+function allAnswered(){return groups.every(g=>getScore(g).answered===g.items.length);}
+function probableProfile(scores){const s=scores.social.pct,l=scores.language.pct,se=scores.sensory.pct,a=scores.attention.pct,h=scores.hyper.pct,im=scores.impact.pct,c=scores.context.pct;let profiles=[];const teaAvg=Math.round((s+l+se)/3),tdahAvg=Math.round((a+h)/2);if(teaAvg>=60&&im>=40)profiles.push({type:"red",name:"Sospecha alta de perfil compatible con TEA",detail:"Predominan señales en comunicación social, lenguaje/juego, intereses restringidos, sensorialidad o rigidez. Requiere entrevista familiar y derivación para evaluación especializada."});else if(teaAvg>=40&&im>=35)profiles.push({type:"blue",name:"Sospecha moderada de rasgos compatibles con TEA o retraso del desarrollo",detail:"Conviene ampliar observación, recoger historia del desarrollo y evaluar lenguaje, juego, interacción social y sensorialidad."});if(tdahAvg>=60&&im>=40)profiles.push({type:"red",name:"Sospecha alta de perfil compatible con TDAH en etapa preescolar",detail:"Predominan inatención, hiperactividad, impulsividad y afectación funcional. Debe confirmarse con información de familia y aula durante varios meses."});else if(tdahAvg>=40&&im>=35)profiles.push({type:"blue",name:"Sospecha moderada de dificultades atencionales/autorregulación",detail:"Puede requerir apoyos conductuales, estructura visual y seguimiento antes de derivación clínica."});if(c>=50)profiles.push({type:"blue",name:"Factores contextuales relevantes",detail:"Existen condiciones ambientales, familiares, sensoriales, sueño, salud o rutina que pueden aumentar conductas observadas. Interpretar con cautela y entrevistar a la familia."});if(profiles.length===0)profiles.push({type:"blue",name:"Sin perfil de sospecha alto",detail:"No se observa un patrón elevado. Mantener seguimiento pedagógico y repetir observación si aparecen nuevas señales."});return{profiles,teaAvg,tdahAvg};}
+function calculateResults(){if(!allAnswered()){alert("Responda todas las preguntas antes de calcular el perfil.");return;}const data={name:document.getElementById("childName").value.trim()||"el/la niño/a",age:document.getElementById("age").value||"no registrada",classroom:document.getElementById("classroom").value.trim()||"no registrada",respondent:document.getElementById("respondent").value,context:document.getElementById("context").value,period:document.getElementById("period").value,notes:document.getElementById("notes").value.trim()};let scores={};groups.forEach(g=>scores[g.id]=getScore(g));const profile=probableProfile(scores);const globalPct=Math.round((profile.teaAvg+profile.tdahAvg+scores.impact.pct)/3);const global=levelFromPct(globalPct);const box=document.getElementById("resultBox");box.className=`result ${global.cls}`;box.style.display="block";box.innerHTML=`<h2 class="printTitle">Reporte SINDEI Inicial</h2><span class="badge">${global.emoji} Orientación global: ${global.label}</span><span class="badge">🧩 TEA: ${profile.teaAvg}%</span><span class="badge">⚡ TDAH: ${profile.tdahAvg}%</span><span class="badge">📌 Impacto: ${scores.impact.pct}%</span><h3>Datos generales</h3><p><strong>Niño/a:</strong> ${escapeHtml(data.name)} | <strong>Edad:</strong> ${escapeHtml(data.age)} | <strong>Aula:</strong> ${escapeHtml(data.classroom)}<br><strong>Informante:</strong> ${data.respondent} | <strong>Contexto:</strong> ${data.context} | <strong>Periodo:</strong> ${data.period}</p><div class="kpiGrid"><div class="kpi"><span>Perfil TEA</span><strong>${profile.teaAvg}%</strong></div><div class="kpi red"><span>Perfil TDAH</span><strong>${profile.tdahAvg}%</strong></div><div class="kpi"><span>Impacto funcional</span><strong>${scores.impact.pct}%</strong></div></div><div class="dashboardGrid"><div class="panel"><h3>📊 Barras por dimensión</h3><div class="bars">${groups.map(g=>barHtml(g.title,scores[g.id].pct)).join("")}</div></div><div class="panel"><h3>🎯 Indicadores principales</h3><div class="donutWrap">${donutHtml("TEA",profile.teaAvg,"blue")}${donutHtml("TDAH",profile.tdahAvg,"red")}</div></div></div><div class="panel"><h3>🕸️ Radar de observación</h3><canvas id="radar" width="680" height="420"></canvas></div><h3>Posible perfil orientador</h3>${profile.profiles.map(p=>`<div class="profileCard ${p.type==='red'?'red':''}"><strong>${p.name}</strong><br>${p.detail}</div>`).join("")}<h3>Recomendaciones para la docente</h3><ul class="recommendations">${recommendations(scores,profile).map(x=>`<li>${x}</li>`).join("")}</ul><h3>Ruta sugerida de acción</h3><ol class="recommendations"><li>Registrar evidencias durante 2 a 4 semanas: fecha, actividad, conducta, duración, antecedente y respuesta aplicada.</li><li>Contrastar con familia: sueño, salud, lenguaje, audición, visión, rutinas, pantallas y conducta en casa.</li><li>Aplicar apoyos de aula: rutina visual, instrucciones breves, anticipación, tiempos cortos, refuerzo positivo y espacios de calma.</li><li>Si el nivel es moderado o alto, derivar a coordinación, psicología, terapia de lenguaje, pediatría o neuropediatría según disponibilidad.</li><li>Evitar etiquetas frente a la familia. Usar frases como: “hemos observado señales que requieren evaluación y apoyo”.</li></ol>${data.notes?`<h3>Observaciones registradas</h3><p>${escapeHtml(data.notes)}</p>`:""}<p class="small"><strong>Conclusión técnica:</strong> el resultado es una hipótesis de orientación educativa basada en observación; no constituye diagnóstico clínico ni certificado.</p>`;setTimeout(()=>{animateBars();drawRadar(scores);animateDonuts(profile);},80);box.scrollIntoView({behavior:"smooth"});}
+function barHtml(label,pct){const cls=pct>=60?"danger":pct>=30?"warn":"";return`<div class="barRow"><span><strong>${label}</strong></span><div class="barOuter"><div class="barInner ${cls}" data-width="${pct}" style="width:0%"></div></div><span>${pct}%</span></div>`;}
+function donutHtml(label,pct,color){return`<div class="donut ${color==='red'?'red':''}" data-pct="${pct}" data-color="${color}"><div class="donutText"><strong>${pct}%</strong><small>${label}</small></div></div>`;}
+function animateBars(){document.querySelectorAll(".barInner").forEach(b=>{setTimeout(()=>b.style.width=b.dataset.width+"%",80);});}
+function animateDonuts(){document.querySelectorAll(".donut").forEach(d=>{const pct=Number(d.dataset.pct);const color=d.dataset.color==='red'?'var(--red)':'var(--primary)';let v=0;const timer=setInterval(()=>{v+=3;if(v>=pct){v=pct;clearInterval(timer);}d.style.background=`conic-gradient(${color} ${v*3.6}deg,#e5e7eb 0deg)`;},12);});}
+function recommendations(scores,profile){let r=[];if(profile.teaAvg>=40){r.push("Usar apoyos visuales: pictogramas, agenda diaria, anticipadores de cambio y modelado de conducta esperada.");r.push("Promover comunicación funcional: señalar, pedir ayuda, elegir entre opciones y turnos breves de interacción.");r.push("Observar juego simbólico, contacto visual funcional, respuesta al nombre e intereses restringidos sin forzar interacción invasiva.");}if(profile.tdahAvg>=40){r.push("Dividir actividades en pasos cortos, usar tiempos breves, pausas motoras planificadas y consignas de una instrucción por vez.");r.push("Ubicar al niño/a cerca de la docente, reducir distractores y reforzar conductas específicas: esperar turno, terminar una tarea, levantar la mano.");}if(scores.sensory.pct>=40){r.push("Identificar detonantes sensoriales: ruido, textura, cambios, filas, contacto físico, alimentos o luces; preparar un espacio de calma.");}if(scores.impact.pct>=60){r.push("Priorizar derivación y reunión con familia, porque las señales ya impactan aprendizaje, convivencia, autonomía o seguridad.");}if(scores.context.pct>=50){r.push("No interpretar aisladamente: revisar sueño, pantallas, salud, audición, visión, lenguaje, dinámica familiar y consistencia de rutinas.");}if(r.length===0)r.push("Mantener observación periódica y estrategias universales de educación inicial: rutina clara, lenguaje positivo y acompañamiento emocional.");return r;}
+function drawRadar(scores){const canvas=document.getElementById("radar");if(!canvas)return;const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);const labels=["Social","Lenguaje","Sensorial","Atención","Impulsividad","Impacto"];const vals=[scores.social.pct,scores.language.pct,scores.sensory.pct,scores.attention.pct,scores.hyper.pct,scores.impact.pct];const cx=340,cy=220,maxR=145;ctx.font="13px Arial";for(let ring=1;ring<=5;ring++){ctx.beginPath();for(let i=0;i<labels.length;i++){const ang=(-Math.PI/2)+(2*Math.PI*i/labels.length);const r=maxR*ring/5;const x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.strokeStyle=ring===3?"#cbd5e1":"#e2e8f0";ctx.stroke();}for(let i=0;i<labels.length;i++){const ang=(-Math.PI/2)+(2*Math.PI*i/labels.length);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang)*maxR,cy+Math.sin(ang)*maxR);ctx.strokeStyle="#e2e8f0";ctx.stroke();ctx.fillStyle=i%2===0?"#00055A":"#d71920";ctx.font="bold 13px Arial";ctx.fillText(labels[i],cx+Math.cos(ang)*(maxR+36)-30,cy+Math.sin(ang)*(maxR+36));}ctx.beginPath();vals.forEach((v,i)=>{const ang=(-Math.PI/2)+(2*Math.PI*i/labels.length);const r=maxR*v/100;const x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.closePath();const grad=ctx.createLinearGradient(190,80,480,340);grad.addColorStop(0,"rgba(0,5,90,.34)");grad.addColorStop(1,"rgba(215,25,32,.26)");ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle="#00055A";ctx.lineWidth=3;ctx.stroke();vals.forEach((v,i)=>{const ang=(-Math.PI/2)+(2*Math.PI*i/labels.length);const r=maxR*v/100;const x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=i>=3?"#d71920":"#00055A";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();});ctx.lineWidth=1;ctx.fillStyle="#111827";ctx.font="bold 16px Arial";ctx.fillText("Radar de dimensiones observadas",22,30);ctx.fillStyle="#667085";ctx.font="12px Arial";ctx.fillText("Mayor área = mayor frecuencia e impacto de señales",22,50);}
+function copyReport(){const box=document.getElementById("resultBox");if(!box.innerText.trim()){alert("Primero genere el perfil.");return;}navigator.clipboard.writeText(box.innerText).then(()=>alert("Reporte copiado al portapapeles."));}
+function escapeHtml(text){return String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
+function resetForm(){if(!confirm("¿Desea limpiar todas las respuestas?"))return;document.querySelectorAll("input[type='radio']").forEach(r=>r.checked=false);["childName","age","classroom","notes"].forEach(id=>document.getElementById(id).value="");document.getElementById("respondent").selectedIndex=0;document.getElementById("context").selectedIndex=0;document.getElementById("period").selectedIndex=0;const box=document.getElementById("resultBox");box.style.display="none";box.innerHTML="";}
+renderQuestions("contextQuestions",contextItems,"context");renderQuestions("socialQuestions",socialItems,"social");renderQuestions("languageQuestions",languageItems,"language");renderQuestions("sensoryQuestions",sensoryItems,"sensory");renderQuestions("attentionQuestions",attentionItems,"attention");renderQuestions("hyperQuestions",hyperItems,"hyper");renderQuestions("impactQuestions",impactItems,"impact");
+</script>
+</body>
+</html>
